@@ -16,5 +16,5 @@ S = "${WORKDIR}/git"
 
 do_install () {
 	install -d ${D}${datadir}/cuitest
-	install -m 0755 ${S}/bin/gateway_cui.bin ${D}${datadir}/cuitest/
+	install -m 0644 ${S}/bin/gateway_cui.bin ${D}${datadir}/cuitest/
 }
