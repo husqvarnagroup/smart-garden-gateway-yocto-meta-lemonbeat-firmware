@@ -5,9 +5,9 @@ inherit allarch
 
 SRC_URI = "git://stash.dss.husqvarnagroup.com/scm/sg/smart-garden-lemonbeat-cuitest.git;protocol=https"
 
-PR = "r0"
+PR = "r1"
 
-RDEPENDS_${PN} = "swdtool"
+RDEPENDS_${PN} = "openocd"
 
 PV = "git${SRCPV}"
 SRCREV = "f661b15a08fdcfc7a6c9a7346aa33cc787dcf25e"
