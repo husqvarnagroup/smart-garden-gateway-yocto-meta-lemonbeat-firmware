@@ -1,6 +1,6 @@
 #!/bin/sh
 # Author: 2018 Andrej Gessel <andrej.gessel@husqvarnagroup.com>
-set -euo
+set -eu
 
 REPEAT_COUNT=5
 FIRMWARE_PATH="/usr/share/gardena/firmware/"
