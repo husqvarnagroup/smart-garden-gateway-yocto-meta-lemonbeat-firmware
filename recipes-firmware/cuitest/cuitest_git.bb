@@ -1,4 +1,4 @@
-SUMMARY = "Lemonbeat GUI test for the smart Gateway"
+SUMMARY = "Lemonbeat CUI test for the smart Gateway"
 LICENSE = "CLOSED"
 
 inherit allarch
