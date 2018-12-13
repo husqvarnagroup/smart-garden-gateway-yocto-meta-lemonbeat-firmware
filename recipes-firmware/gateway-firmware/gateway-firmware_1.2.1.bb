@@ -5,11 +5,9 @@ inherit allarch
 
 SRC_URI = "file://gateway-firmware-combined-dump.bin"
 
-PR = "r1"
+PR = "r0"
 
 RDEPENDS_${PN} = "openocd fct-tool"
-
-PV = "0.1"
 
 # TODO
 # this is just an ugly hack, using a complete, combined firmware image which was dumped from a gateway; we should
@@ -21,7 +19,7 @@ PV = "0.1"
 # - this will use the same time (actually a bit more) than the final process at ELRAD, so they will not be surprised when we do SOP
 
 do_install () {
-	install -d ${D}${datadir}/gardena/firmware/
+	install -d ${D}${datadir}/gardena/firmware
 	install -m 0755 ${WORKDIR}/gateway-firmware-combined-dump.bin ${D}${datadir}/gardena/firmware/gateway-rm-firmware.bin
 }
 
