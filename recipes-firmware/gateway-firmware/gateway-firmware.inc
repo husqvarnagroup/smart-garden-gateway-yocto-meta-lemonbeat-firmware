@@ -10,7 +10,7 @@ SRC_URI = "\
 
 PR = "r0"
 
-RDEPENDS_${PN} = "openocd fct-tool"
+RDEPENDS_${PN} = "fct-tool"
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/${PV}
