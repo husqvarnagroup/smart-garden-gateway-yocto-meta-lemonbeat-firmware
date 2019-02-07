@@ -1,112 +1,85 @@
-# Copyright (C) 2015 Andreas Bomholtz <andreas@seluxit.com>
-# Released under the MIT license (see COPYING.MIT for the terms)
+DESCRIPTION = "Firmwares for the GARDENA smart system devices"
+LICENSE = "CLOSED"
 
-DESCRIPTION = "Scripts to do OTAU update on the gateway"
-HOMEPAGE = "http://seluxit.com"
-LICENSE = "GPLv2"
-
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-2.0;md5=801f80980d171dd6425610833a22dbe6"
 # Match the version to Gardena's system release
 PV = "18.15.0"
 PR = "r0"
 
-RDEPENDS_${PN} = "                      \
-         perl                           \
-         perl-module-posix              \
-         perl-module-io-socket          \
-         perl-module-getopt-long        \
-         perl-module-overloading        \
-         perl-module-base               \
-         libio-socket-inet6-perl        \
-         libsocket6-perl                \
-         xml-converter                  \
-         libnet-ip-perl                 \
-         "
+inherit allarch
 
 FILES_${PN} = "                                         \
     ${libdir}/seluxit/otau                              \
-    ${libdir}/seluxit/otau/version                      \
-    ${libdir}/seluxit/otau/firmware                     \
-    ${libdir}/seluxit/otau/firmware/gardena-wc          \
-    ${libdir}/seluxit/otau/firmware/gardena-rh          \
-    ${libdir}/seluxit/otau/firmware/gardena-mower       \
 "
 
 S = "${WORKDIR}"
 
-### Files
-SRC_URI = "file://upload.pl                                             \
-           file://check_otau_upgrade.sh                                 \
-           file://upgrade_otau.sh                                       \
-           "
-
 ### Mower firmware
-SRC_URI +="file://firmware//${NEWEST_MOWER_VERSION_BSA}                     \
-           file://firmware//${NEWEST_MOWER_VERSION_BSA}.checksum            \
-           file://firmware//${NEWEST_MOWER_VERSION_SA}                      \
-           file://firmware//${NEWEST_MOWER_VERSION_SA}.checksum             \
-           file://firmware//${NEWEST_MOWER_VERSION_A}                       \
-           file://firmware//${NEWEST_MOWER_VERSION_A}.checksum              \
+SRC_URI +="file://firmware/${NEWEST_MOWER_VERSION_BSA}                     \
+           file://firmware/${NEWEST_MOWER_VERSION_BSA}.checksum            \
+           file://firmware/${NEWEST_MOWER_VERSION_SA}                      \
+           file://firmware/${NEWEST_MOWER_VERSION_SA}.checksum             \
+           file://firmware/${NEWEST_MOWER_VERSION_A}                       \
+           file://firmware/${NEWEST_MOWER_VERSION_A}.checksum              \
            "
 
 ### Sensor firmware
-SRC_URI +="file://firmware//${NEWEST_SENSOR_VERSION_BSA}                    \
-           file://firmware//${NEWEST_SENSOR_VERSION_BSA}.checksum           \
-           file://firmware//${NEWEST_SENSOR_VERSION_SA}                     \
-           file://firmware//${NEWEST_SENSOR_VERSION_SA}.checksum            \
-           file://firmware//${NEWEST_SENSOR_VERSION_A}                      \
-           file://firmware//${NEWEST_SENSOR_VERSION_A}.checksum             \
-           file://firmware//${SENSOR_VERSION_1_2_1_BSA}                    \
-           file://firmware//${SENSOR_VERSION_1_2_1_BSA}.checksum           \
-           file://firmware//${SENSOR_VERSION_1_2_1_SA}                     \
-           file://firmware//${SENSOR_VERSION_1_2_1_SA}.checksum            \
-           file://firmware//${SENSOR_VERSION_1_2_1_A}                      \
-           file://firmware//${SENSOR_VERSION_1_2_1_A}.checksum             \
+SRC_URI +="file://firmware/${NEWEST_SENSOR_VERSION_BSA}                    \
+           file://firmware/${NEWEST_SENSOR_VERSION_BSA}.checksum           \
+           file://firmware/${NEWEST_SENSOR_VERSION_SA}                     \
+           file://firmware/${NEWEST_SENSOR_VERSION_SA}.checksum            \
+           file://firmware/${NEWEST_SENSOR_VERSION_A}                      \
+           file://firmware/${NEWEST_SENSOR_VERSION_A}.checksum             \
+           file://firmware/${SENSOR_VERSION_1_2_1_BSA}                    \
+           file://firmware/${SENSOR_VERSION_1_2_1_BSA}.checksum           \
+           file://firmware/${SENSOR_VERSION_1_2_1_SA}                     \
+           file://firmware/${SENSOR_VERSION_1_2_1_SA}.checksum            \
+           file://firmware/${SENSOR_VERSION_1_2_1_A}                      \
+           file://firmware/${SENSOR_VERSION_1_2_1_A}.checksum             \
            "
 
 ### WC firmware
-SRC_URI +="file://firmware//${NEWEST_WC_VERSION_BSA}                        \
-           file://firmware//${NEWEST_WC_VERSION_BSA}.checksum               \
-           file://firmware//${NEWEST_WC_VERSION_SA}                         \
-           file://firmware//${NEWEST_WC_VERSION_SA}.checksum                \
-           file://firmware//${NEWEST_WC_VERSION_A}                          \
-           file://firmware//${NEWEST_WC_VERSION_A}.checksum                 \
+SRC_URI +="file://firmware/${NEWEST_WC_VERSION_BSA}                        \
+           file://firmware/${NEWEST_WC_VERSION_BSA}.checksum               \
+           file://firmware/${NEWEST_WC_VERSION_SA}                         \
+           file://firmware/${NEWEST_WC_VERSION_SA}.checksum                \
+           file://firmware/${NEWEST_WC_VERSION_A}                          \
+           file://firmware/${NEWEST_WC_VERSION_A}.checksum                 \
            "
 
 ### EPP firmware
-SRC_URI +="file://firmware//${NEWEST_EPP_VERSION_BSA}                       \
-           file://firmware//${NEWEST_EPP_VERSION_BSA}.checksum              \
-           file://firmware//${NEWEST_EPP_VERSION_SA}                        \
-           file://firmware//${NEWEST_EPP_VERSION_SA}.checksum               \
-           file://firmware//${NEWEST_EPP_VERSION_A}                         \
-           file://firmware//${NEWEST_EPP_VERSION_A}.checksum                \
+SRC_URI +="file://firmware/${NEWEST_EPP_VERSION_BSA}                       \
+           file://firmware/${NEWEST_EPP_VERSION_BSA}.checksum              \
+           file://firmware/${NEWEST_EPP_VERSION_SA}                        \
+           file://firmware/${NEWEST_EPP_VERSION_SA}.checksum               \
+           file://firmware/${NEWEST_EPP_VERSION_A}                         \
+           file://firmware/${NEWEST_EPP_VERSION_A}.checksum                \
            "
 
 ### Battery firmware
-SRC_URI +="file://firmware//${NEWEST_BATTERY_VERSION_BSA}                    \
-           file://firmware//${NEWEST_BATTERY_VERSION_BSA}.checksum           \
-           file://firmware//${NEWEST_BATTERY_VERSION_SA}                     \
-           file://firmware//${NEWEST_BATTERY_VERSION_SA}.checksum            \
-           file://firmware//${NEWEST_BATTERY_VERSION_A}                      \
-           file://firmware//${NEWEST_BATTERY_VERSION_A}.checksum             \
+SRC_URI +="file://firmware/${NEWEST_BATTERY_VERSION_BSA}                    \
+           file://firmware/${NEWEST_BATTERY_VERSION_BSA}.checksum           \
+           file://firmware/${NEWEST_BATTERY_VERSION_SA}                     \
+           file://firmware/${NEWEST_BATTERY_VERSION_SA}.checksum            \
+           file://firmware/${NEWEST_BATTERY_VERSION_A}                      \
+           file://firmware/${NEWEST_BATTERY_VERSION_A}.checksum             \
            "
 
 ### IC24 firmware
-SRC_URI +="file://firmware//${NEWEST_IC24_VERSION_BSA}                       \
-           file://firmware//${NEWEST_IC24_VERSION_BSA}.checksum              \
-           file://firmware//${NEWEST_IC24_VERSION_SA}                        \
-           file://firmware//${NEWEST_IC24_VERSION_SA}.checksum               \
-           file://firmware//${NEWEST_IC24_VERSION_A}                         \
-           file://firmware//${NEWEST_IC24_VERSION_A}.checksum                \
+SRC_URI +="file://firmware/${NEWEST_IC24_VERSION_BSA}                       \
+           file://firmware/${NEWEST_IC24_VERSION_BSA}.checksum              \
+           file://firmware/${NEWEST_IC24_VERSION_SA}                        \
+           file://firmware/${NEWEST_IC24_VERSION_SA}.checksum               \
+           file://firmware/${NEWEST_IC24_VERSION_A}                         \
+           file://firmware/${NEWEST_IC24_VERSION_A}.checksum                \
            "
 
 ### Smart Power firmware
-SRC_URI +="file://firmware//${NEWEST_POWER_VERSION_BSA}                       \
-           file://firmware//${NEWEST_POWER_VERSION_BSA}.checksum              \
-           file://firmware//${NEWEST_POWER_VERSION_SA}                        \
-           file://firmware//${NEWEST_POWER_VERSION_SA}.checksum               \
-           file://firmware//${NEWEST_POWER_VERSION_A}                         \
-           file://firmware//${NEWEST_POWER_VERSION_A}.checksum                \
+SRC_URI +="file://firmware/${NEWEST_POWER_VERSION_BSA}                       \
+           file://firmware/${NEWEST_POWER_VERSION_BSA}.checksum              \
+           file://firmware/${NEWEST_POWER_VERSION_SA}                        \
+           file://firmware/${NEWEST_POWER_VERSION_SA}.checksum               \
+           file://firmware/${NEWEST_POWER_VERSION_A}                         \
+           file://firmware/${NEWEST_POWER_VERSION_A}.checksum                \
            "
 
 NEWEST_WC_VERSION_BSA="gardena-wc/2.5.2_1.2.5_1.1.1/watering_computer-1.1.1_fota_bsa.bin"
@@ -150,15 +123,11 @@ LINK_DIR     = "${libdir}/seluxit/otau/firmware"
 do_install() {
     install -d ${D}${libdir}/seluxit/otau
 
-    install -m 700 ${WORKDIR}/upload.pl             ${OTAU_DIR}
-    install -m 700 ${WORKDIR}/check_otau_upgrade.sh ${OTAU_DIR}
-    install -m 700 ${WORKDIR}/upgrade_otau.sh       ${OTAU_DIR}
-
-    #Helper function to install the firmware
-    install_fw(){
-      #First argument is the combined version string
+    # Helper function to install the firmware
+    install_fw() {
+      # First argument is the combined version string
       FROM=$1
-      #Second argument is the firmware to update to
+      # Second argument is the firmware to update to
       TO=$2
 
       install -d ${VERSION_DIR}/${FROM}
@@ -173,49 +142,49 @@ do_install() {
 
     ### Gardena WC 1-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-wc
-    VERSION=${@bb.data.getVar('NEWEST_WC_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_WC_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-wc/${VERSION}
     cp ${WORKDIR}/firmware/gardena-wc/${VERSION}/* ${FIRMWARE_DIR}/gardena-wc/${VERSION}
 
     ### Gardena RH 2-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-rh
-    VERSION=${@bb.data.getVar('NEWEST_SENSOR_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_SENSOR_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-rh/${VERSION}
     cp ${WORKDIR}/firmware/gardena-rh/${VERSION}/* ${FIRMWARE_DIR}/gardena-rh/${VERSION}
 
-    ### Gardena RH 2-DEVICE Special version
+    ### Gardena RH 2-DEVICE special version
     install -d ${FIRMWARE_DIR}/gardena-rh
-    VERSION=${@bb.data.getVar('SENSOR_VERSION_1_2_1_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('SENSOR_VERSION_1_2_1_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-rh/${VERSION}
     cp ${WORKDIR}/firmware/gardena-rh/${VERSION}/* ${FIRMWARE_DIR}/gardena-rh/${VERSION}
 
     ### Gardena Mower 3-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-mower
-    VERSION=${@bb.data.getVar('NEWEST_MOWER_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_MOWER_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-mower/${VERSION}
     cp ${WORKDIR}/firmware/gardena-mower/${VERSION}/* ${FIRMWARE_DIR}/gardena-mower/${VERSION}
 
     ### Gardena EPP 4-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-epp
-    VERSION=${@bb.data.getVar('NEWEST_EPP_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_EPP_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-epp/${VERSION}
     cp ${WORKDIR}/firmware/gardena-epp/${VERSION}/* ${FIRMWARE_DIR}/gardena-epp/${VERSION}
 
     ### Gardena Smart Battery 5-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-battery
-    VERSION=${@bb.data.getVar('NEWEST_BATTERY_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_BATTERY_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-battery/${VERSION}
     cp ${WORKDIR}/firmware/gardena-battery/${VERSION}/* ${FIRMWARE_DIR}/gardena-battery/${VERSION}
 
     ### Gardena IC24 6-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-ic24
-    VERSION=${@bb.data.getVar('NEWEST_IC24_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_IC24_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-ic24/${VERSION}
     cp ${WORKDIR}/firmware/gardena-ic24/${VERSION}/* ${FIRMWARE_DIR}/gardena-ic24/${VERSION}
 
     ### Gardena Smart Power 7-DEVICE
     install -d ${FIRMWARE_DIR}/gardena-power
-    VERSION=${@bb.data.getVar('NEWEST_POWER_VERSION_BSA',d,1).rsplit('/',2)[1]}
+    VERSION=${@d.getVar('NEWEST_POWER_VERSION_BSA',d,1).rsplit('/',2)[1]}
     install -d ${FIRMWARE_DIR}/gardena-power/${VERSION}
     cp ${WORKDIR}/firmware/gardena-power/${VERSION}/* ${FIRMWARE_DIR}/gardena-power/${VERSION}
 
@@ -585,7 +554,3 @@ do_install() {
     ### Gardena-7-DEVICE-0.0.1-2.5.2-1.2.6-ICD1.17_1.0.1
     install_fw "Gardena-7-DEVICE-0.0.1-2.5.2-1.2.6-ICD1.17_1.0.1" ${NEWEST_POWER_VERSION_A}
 }
-
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-INHIBIT_PACKAGE_STRIP = "1"
-PACKAGES = "${PN}"
