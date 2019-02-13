@@ -28,12 +28,12 @@ do_install () {
     install -m 0755 ${WORKDIR}/rm-flashing.sh ${D}${bindir}/rm-flashing
 
     install -d ${D}${systemd_unitdir}/system
-    install -m 0644 ${WORKDIR}/rm-flashing.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${WORKDIR}/rm-flashing.service ${D}${systemd_unitdir}/system
 
     install -d ${D}${base_libdir}/upgrade/keep.d
     install -m 0644 ${WORKDIR}/keep.d/rm-flashing ${D}${base_libdir}/upgrade/keep.d
 
-    mkdir -p ${D}${sysconfdir}
+    install -d ${D}${sysconfdir}
     echo ${PV} > ${D}${sysconfdir}/rm-firmware-version.latest
 }
 
