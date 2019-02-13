@@ -1,6 +1,8 @@
 [Unit]
 Description=Check RM firmware version and flash RM if needed
 ConditionPathExists=/etc/fct_finalized
+After=fctcheck.service
+Wants=fctcheck.service
 
 [Service]
 ExecStart=/usr/bin/rm-flashing
