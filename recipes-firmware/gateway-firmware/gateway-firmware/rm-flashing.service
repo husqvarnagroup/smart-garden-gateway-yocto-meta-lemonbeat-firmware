@@ -1,11 +1,11 @@
 [Unit]
 Description=Check RM firmware version and flash RM if needed
+ConditionPathExists=/etc/fct_finalized
 
 [Service]
 ExecStart=/usr/bin/rm-flashing
 Type=oneshot
 RemainAfterExit=true
-ConditionPathExists=/etc/fct_finalized
 
 [Install]
 RequiredBy=multi-user.target
