@@ -1,8 +1,7 @@
 DESCRIPTION = "Firmwares for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-# Match the version to Gardena's system release
-PV = "18.15.0"
+PV = "2018-11-23"
 PR = "r0"
 
 inherit allarch
