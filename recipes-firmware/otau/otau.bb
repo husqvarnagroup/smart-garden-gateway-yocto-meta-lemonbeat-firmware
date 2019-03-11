@@ -2,7 +2,7 @@ DESCRIPTION = "Firmwares for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
 PV = "2018-11-23"
-PR = "r2"
+PR = "r3"
 
 inherit allarch
 
@@ -11,16 +11,17 @@ FILES_${PN} = "                                         \
     ${datadir}/gardena/firmware/otau                    \
 "
 
-S = "${WORKDIR}"
-
 SRC_URI = " \
   file://firmware/ \
   file://version/ \
+  file://upgrade_otau.sh \
 "
+
+S = "${WORKDIR}"
 
 do_install() {
     install -d ${D}${datadir}/gardena/firmware/otau
-    cp -r firmware version ${D}${datadir}/gardena/firmware/otau
+    cp -r firmware version upgrade_otau.sh ${D}${datadir}/gardena/firmware/otau
 
     # Compatiblity: Make files available under path hard-coded in Shadoway
     # TODO: Remove symlink once SG-12422 is implemented
