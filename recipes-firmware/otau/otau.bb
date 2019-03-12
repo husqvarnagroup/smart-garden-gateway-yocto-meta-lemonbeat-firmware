@@ -1,8 +1,8 @@
 DESCRIPTION = "Firmwares for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2018-11-23"
-PR = "r3"
+PV = "2019-02-21"
+PR = "r0"
 
 inherit allarch
 
