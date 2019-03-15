@@ -14,9 +14,9 @@ FIRMWARE_PATH="/usr/share/gardena/firmware/otau/version/${VERSION}/firmware.bin"
 if [ -f "${FIRMWARE_PATH}" ]; then
     if [ $# -eq 3 ]; then
         RSSI=$3
-        /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping -rssi "${RSSI}"
+        /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping -rssi "${RSSI}" -wakeup
     else
-        /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping
+        /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping -wakeup
     fi
 
     if [ $? -eq 0 ]; then
