@@ -19,8 +19,11 @@ if [ -f "${FIRMWARE_PATH}" ]; then
         /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping
     fi
 
-    if [ $? -eq 0 ]; then
+    result=$?
+    if [ "${result}" -eq 0 ]; then
         echo "OK"
+    else
+        echo "Failure: ${result}"
     fi
 else
     echo "File ${FIRMWARE_PATH} does not exist"
