@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmwares for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2019-05-16"
+PV = "2019-06-07"
 PR = "r0"
 
 inherit allarch
@@ -21,7 +21,6 @@ S = "${WORKDIR}"
 python do_install () {
     bb.build.exec_func('do_install_base', d)
     bb.build.exec_func('do_install_populate_updates', d)
-    bb.build.exec_func('do_install_check_dead_links', d)
 }
 
 do_install_base() {
@@ -38,7 +37,7 @@ python do_install_populate_updates() {
     populate_updates(d)
 }
 
-do_install_check_dead_links() {
+do_package_qa () {
     dead_symlinks="$(find ${D}${datadir} -xtype l)"
     if [ -n "${dead_symlinks}" ]; then
         bbfatal "Broken symlink(s) found:\n${dead_symlinks}"
