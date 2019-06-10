@@ -122,8 +122,6 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.0',               '2.0.1'),
     ]
     wc_update_paths = [
-        UpdatePath(wc_versions[-1], 'watering_computer-2.0.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.0']),
-        UpdatePath(wc_versions[-1], 'watering_computer-2.0.1_fota_v4_sa.lbfrm', ['4.0.0']),
         UpdatePath(wc_versions[-1], 'watering_computer-2.0.1_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, wc_versions, wc_update_paths)
