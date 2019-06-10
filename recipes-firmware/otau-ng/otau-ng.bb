@@ -163,7 +163,7 @@ def populate_updates(d):
 
     mower_versions = [
         Version('Gardena-3-DEVICE', 'test',  '2.4.2', '1.2.0-4247',             'ICD1.16_0.0.0'),
-        Version('Gardena-3-DEVICE', '3',     '2.4.7', '1.2.0-4380-MODIFIED',    'ICD1.17_1.4.7'),
+        Version('Gardena-3-DEVICE', '3',     '2.4.7', '1.2.0-4380-MODIFIED',    'ICD1.16_1.2.0'),
         Version('Gardena-3-DEVICE', '3',     '2.5.2', '1.2.0-4380-MODIFIED',    'ICD1.16_1.2.0'),
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.1',                  'ICD1.17_1.4.0'),
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.1',                  'ICD1.17_1.4.1'),
