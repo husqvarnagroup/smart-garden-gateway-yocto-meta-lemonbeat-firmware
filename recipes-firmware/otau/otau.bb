@@ -181,9 +181,9 @@ def populate_updates(d):
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.5.3'),
     ]
     mower_update_paths = [
-        UpdatePath(sensor_versions[-1], 'mower-1.5.3_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(sensor_versions[-1], 'mower-1.5.3_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-1], 'mower-1.5.3_fota_bsa.bin'),
+        UpdatePath(mower_versions[-1], 'mower-1.5.3_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(mower_versions[-1], 'mower-1.5.3_fota_sa.bin', ['2.5.2']),
+        UpdatePath(mower_versions[-1], 'mower-1.5.3_fota_bsa.bin'),
     ]
     populate_device_updates(d, mower_versions, mower_update_paths)
 
@@ -210,9 +210,9 @@ def populate_updates(d):
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.5',                  'ICD1.17_1.0.5'),
     ]
     epp_update_paths = [
-        UpdatePath(sensor_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(sensor_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_bsa.bin'),
+        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
+        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_bsa.bin'),
     ]
     populate_device_updates(d, epp_versions, epp_update_paths)
 
@@ -226,9 +226,9 @@ def populate_updates(d):
         Version('Gardena-5-DEVICE', '0.0.1', '2.5.2', '1.2.6', '1.2.4'),
     ]
     battery_update_paths = [
-        UpdatePath(sensor_versions[-1], 'battery-1.2.4_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(sensor_versions[-1], 'battery-1.2.4_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-1], 'battery-1.2.4_fota_bsa.bin'),
+        UpdatePath(battery_versions[-1], 'battery-1.2.4_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(battery_versions[-1], 'battery-1.2.4_fota_sa.bin', ['2.5.2']),
+        UpdatePath(battery_versions[-1], 'battery-1.2.4_fota_bsa.bin'),
     ]
     populate_device_updates(d, battery_versions, battery_update_paths)
 
@@ -257,7 +257,7 @@ def populate_updates(d):
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.2.1'),
     ]
     ic24_update_paths = [
-        UpdatePath(sensor_versions[-1], 'ic24-2.2.1_fota_v2_bsa.lbfrm'),
+        UpdatePath(ic24_versions[-1], 'ic24-2.2.1_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, ic24_versions, ic24_update_paths)
 
@@ -273,9 +273,9 @@ def populate_updates(d):
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      '1.1.0'),
     ]
     power_update_paths = [
-        UpdatePath(sensor_versions[-1], 'power-1.1.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(sensor_versions[-1], 'power-1.1.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-1], 'power-1.1.0_fota_bsa.bin'),
+        UpdatePath(power_versions[-1], 'power-1.1.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(power_versions[-1], 'power-1.1.0_fota_sa.bin', ['2.5.2']),
+        UpdatePath(power_versions[-1], 'power-1.1.0_fota_bsa.bin'),
     ]
     populate_device_updates(d, power_versions, power_update_paths)
 
