@@ -87,7 +87,7 @@ def populate_updates(d):
         def __str__(self):
             return self.filename
 
-        def is_upgradeable(self, from_version):
+        def is_updateable(self, from_version):
             if self.bootloader_restrictions is None and self.stack_restrictions is None:
                 return True
             if self.stack_restrictions is None:
@@ -312,12 +312,12 @@ def populate_device_updates(d, versions, update_paths):
     all_possible_update_paths = {}
     for from_version in versions + generate_post_downgrade_versions(versions):
         for update_path in update_paths:
-            if update_path.is_upgradeable(from_version):
+            if update_path.is_updateable(from_version):
                 all_possible_update_paths[from_version] = update_path
                 bb.debug(1, "Adding update path: {} -> {}".format(from_version, update_path.version))
                 break
         if from_version not in all_possible_update_paths:
-            bb.error("Failed to find an upgrade path for {}".format(from_version))
+            bb.error("Failed to find an update path for {}".format(from_version))
 
     ver_dir = d.getVar('D',d,1) + d.getVar('datadir',d,1) + "/gardena/firmware/otau/version"
     for from_version, update_path in all_possible_update_paths.items():
