@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2019-06-13"
+PV = "2019-06-19"
 PR = "r0"
 
 inherit allarch
@@ -256,11 +256,12 @@ def populate_updates(d):
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.2.0'),
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.2.1'),
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.3.0'),
+        Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.3.1'),
     ]
     ic24_update_paths = [
-        UpdatePath(ic24_versions[-1], 'ic24-2.3.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.0']),
-        UpdatePath(ic24_versions[-1], 'ic24-2.3.0_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(ic24_versions[-1], 'ic24-2.3.0_fota_v2_bsa.lbfrm'),
+        UpdatePath(ic24_versions[-1], 'ic24-2.3.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.0']),
+        UpdatePath(ic24_versions[-1], 'ic24-2.3.1_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(ic24_versions[-1], 'ic24-2.3.1_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, ic24_versions, ic24_update_paths)
 
