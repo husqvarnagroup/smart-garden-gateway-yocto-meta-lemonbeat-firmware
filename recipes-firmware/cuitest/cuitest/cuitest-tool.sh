@@ -52,7 +52,7 @@ call_repeated() {
 }
 
 reset_rm() {
-    fct-tool --reset-rm
+    reset-rm
 }
 
 stop_ppp() {
