@@ -2,7 +2,7 @@ DESCRIPTION = "Firmware images and update rules for the GARDENA smart system dev
 LICENSE = "CLOSED"
 
 PV = "2019-08-27"
-PR = "r0"
+PR = "r1"
 
 inherit allarch
 
@@ -119,6 +119,7 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.0'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.2'),
+        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.0',               '2.0.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.2',               '2.1.0'),
     ]
     wc_update_paths = [
@@ -275,6 +276,7 @@ def populate_updates(d):
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.0'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.1'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      '1.1.0'),
+        Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.4.0',      '2.0.2'),
         Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.4.2',      '2.2.0'),
     ]
     power_update_paths = [
