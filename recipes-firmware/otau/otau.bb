@@ -2,7 +2,7 @@ DESCRIPTION = "Firmware images and update rules for the GARDENA smart system dev
 LICENSE = "CLOSED"
 
 PV = "2019-10-16"
-PR = "r0"
+PR = "r1"
 
 inherit allarch
 
@@ -62,6 +62,9 @@ def populate_updates(d):
         def with_new_bootloader(self, bl):
             return Version(self.device, self.hw, bl, self.stack, self.app)
 
+        def software(self, delimiter = '_'):
+            return delimiter.join([self.bl, self.stack, self.app])
+
         def _tuple(self):
             return self.device, self.hw, self.bl, self.stack, self.app
 
@@ -93,6 +96,14 @@ def populate_updates(d):
             if self.stack_restrictions is None:
                 return from_version.bl in self.bootloader_restrictions
             return from_version.stack in self.stack_restrictions
+
+        @property
+        def path_to_firmware(self):
+            """ The inner most folder name gets used as version string by Shadoway """
+            return '../../firmware/{}/{}/{}'.format(self.filename.split('-')[0],
+                                                    self.version.software(),
+                                                    self.filename)
+
 
     wc_versions = [
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.0', '1.2.1-4674',          'ICD1.16_1.0.1.128'),
@@ -211,9 +222,9 @@ def populate_updates(d):
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.5',                  'ICD1.17_1.0.5'),
     ]
     epp_update_paths = [
-        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
-        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_bsa.bin'),
+        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
+        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin'),
     ]
     populate_device_updates(d, epp_versions, epp_update_paths)
 
@@ -340,5 +351,5 @@ def populate_device_updates(d, versions, update_paths):
         if from_version == update_path.version:
             continue
         os.mkdir('{}/{}'.format(ver_dir, from_version))
-        os.symlink('../../firmware/{}'.format(update_path), '{}/{}/firmware.bin'.format(ver_dir, from_version))
-        os.symlink('../../firmware/{}.checksum'.format(update_path), '{}/{}/firmware.bin.checksum'.format(ver_dir, from_version))
+        os.symlink(update_path.path_to_firmware, '{}/{}/firmware.bin'.format(ver_dir, from_version))
+        os.symlink(update_path.path_to_firmware + ".checksum", '{}/{}/firmware.bin.checksum'.format(ver_dir, from_version))
