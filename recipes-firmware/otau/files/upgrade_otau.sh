@@ -14,7 +14,7 @@ PID_FILE="/run/otau_upload.pid"
 PROGRESS_FILE="/run/shadoway/interface.lua"
 
 upload() {
-    /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping -pid-file "${PID_FILE}" -progress-file "${PROGRESS_FILE}" "$@"
+    /usr/bin/upload -device "${DEVICE}" -file "${FIRMWARE_PATH}" -silent -delay 1 -noping -pid-file "${PID_FILE}" -progress-file "${PROGRESS_FILE}" "$@" 2>&1 | logger -t otau -p user.warning
 }
 
 if [ -f "${FIRMWARE_PATH}" ]; then
