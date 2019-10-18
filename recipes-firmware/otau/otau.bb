@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2019-09-27"
+PV = "2019-10-16-3"
 PR = "r0"
 
 inherit allarch
@@ -62,6 +62,9 @@ def populate_updates(d):
         def with_new_bootloader(self, bl):
             return Version(self.device, self.hw, bl, self.stack, self.app)
 
+        def software(self, delimiter = '_'):
+            return delimiter.join([self.bl, self.stack, self.app])
+
         def _tuple(self):
             return self.device, self.hw, self.bl, self.stack, self.app
 
@@ -94,6 +97,14 @@ def populate_updates(d):
                 return from_version.bl in self.bootloader_restrictions
             return from_version.stack in self.stack_restrictions
 
+        @property
+        def path_to_firmware(self):
+            """ The inner most folder name gets used as version string by Shadoway """
+            return '../../firmware/{}/{}/{}'.format(self.filename.split('-')[0],
+                                                    self.version.software(),
+                                                    self.filename)
+
+
     wc_versions = [
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.0', '1.2.1-4674',          'ICD1.16_1.0.1.128'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.0', '1.2.1-4674',          'ICD1.16_1.0.1.129'),
@@ -119,11 +130,10 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.0'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.2'),
+        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.2',               '2.1.1'),
     ]
     wc_update_paths = [
-        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_sa.bin', ['2.5.2']),
-        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_bsa.bin'),
+        UpdatePath(wc_versions[-1], 'watering_computer-2.1.1_fota_v2_bsa.lbfrm')
     ]
     populate_device_updates(d, wc_versions, wc_update_paths)
 
@@ -211,9 +221,9 @@ def populate_updates(d):
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.5',                  'ICD1.17_1.0.5'),
     ]
     epp_update_paths = [
-        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
-        UpdatePath(epp_versions[-1], 'epp_release_ICD1.17_1.0.5_fota_bsa.bin'),
+        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
+        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin'),
     ]
     populate_device_updates(d, epp_versions, epp_update_paths)
 
@@ -276,11 +286,10 @@ def populate_updates(d):
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.0'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.1'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      '1.1.0'),
+        Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.4.2',      '2.2.0'),
     ]
     power_update_paths = [
-        UpdatePath(power_versions[-1], 'power-1.1.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(power_versions[-1], 'power-1.1.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(power_versions[-1], 'power-1.1.0_fota_bsa.bin'),
+        UpdatePath(power_versions[-1], 'power-2.2.0_fota_v2_bsa.lbfrm')
     ]
     populate_device_updates(d, power_versions, power_update_paths)
 
@@ -288,10 +297,11 @@ def populate_updates(d):
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.1', '0.0.1'),
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.2', '0.1.0'),
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.2', '0.1.1'),
+        Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.2', '0.2.0'),
     ]
     mower_cbtg_update_paths = [
-        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.1.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
-        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.1.1_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.2.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
+        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.2.0_fota_v4_sa.lbfrm', ['4.0.0']),
     ]
     populate_device_updates(d, mower_cbtg_versions, mower_cbtg_update_paths)
 
@@ -340,5 +350,5 @@ def populate_device_updates(d, versions, update_paths):
         if from_version == update_path.version:
             continue
         os.mkdir('{}/{}'.format(ver_dir, from_version))
-        os.symlink('../../firmware/{}'.format(update_path), '{}/{}/firmware.bin'.format(ver_dir, from_version))
-        os.symlink('../../firmware/{}.checksum'.format(update_path), '{}/{}/firmware.bin.checksum'.format(ver_dir, from_version))
+        os.symlink(update_path.path_to_firmware, '{}/{}/firmware.bin'.format(ver_dir, from_version))
+        os.symlink(update_path.path_to_firmware + ".checksum", '{}/{}/firmware.bin.checksum'.format(ver_dir, from_version))
