@@ -11,7 +11,7 @@ SRC_URI = "\
     file://keep.d/rm-flashing \
 "
 
-INC_PR = "r3"
+INC_PR = "r4"
 
 RDEPENDS_${PN} = "fct-tool"
 
