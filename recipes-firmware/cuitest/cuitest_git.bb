@@ -8,7 +8,7 @@ SRC_URI = "git://stash.dss.husqvarnagroup.com/scm/sg/smart-garden-lemonbeat-cuit
 
 PR = "r1"
 
-RDEPENDS_${PN} = "openocd fct-tool"
+RDEPENDS_${PN} = "openocd"
 
 PV = "1.3.99-5626"
 SRCREV = "072666494bf7467eaf535aa033389d154184d8aa"

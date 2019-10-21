@@ -8,12 +8,13 @@ SRC_URI = "\
     file://production.bootloader.sggw_sgrmt1_platform.bin \
     file://rm-flashing.service \
     file://rm-flashing.sh \
+    file://rm-flashtool.py \
     file://keep.d/rm-flashing \
 "
 
 INC_PR = "r3"
 
-RDEPENDS_${PN} = "fct-tool"
+RDEPENDS_${PN} = "reset-rm"
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/${PV}
@@ -26,6 +27,7 @@ do_install () {
 
     install -d ${D}${bindir}
     install -m 0755 ${WORKDIR}/rm-flashing.sh ${D}${bindir}/rm-flashing
+    install -m 0755 ${WORKDIR}/rm-flashtool.py ${D}${bindir}/rm-flashtool
 
     install -d ${D}${systemd_unitdir}/system
     install -m 0644 ${WORKDIR}/rm-flashing.service ${D}${systemd_unitdir}/system
