@@ -1,8 +1,8 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2019-10-16"
-PR = "r1"
+PV = "2019-10-21"
+PR = "r0"
 
 inherit allarch
 
@@ -130,11 +130,10 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.0'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.2'),
+        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.2',               '2.1.1'),
     ]
     wc_update_paths = [
-        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_sa.bin', ['2.5.2']),
-        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_bsa.bin'),
+        UpdatePath(wc_versions[-1], 'watering_computer-2.1.1_fota_v2_bsa.lbfrm')
     ]
     populate_device_updates(d, wc_versions, wc_update_paths)
 
@@ -287,11 +286,10 @@ def populate_updates(d):
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.0'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.1'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      '1.1.0'),
+        Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.4.2',      '2.2.0'),
     ]
     power_update_paths = [
-        UpdatePath(power_versions[-1], 'power-1.1.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(power_versions[-1], 'power-1.1.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(power_versions[-1], 'power-1.1.0_fota_bsa.bin'),
+        UpdatePath(power_versions[-1], 'power-2.2.0_fota_v2_bsa.lbfrm')
     ]
     populate_device_updates(d, power_versions, power_update_paths)
 
@@ -299,10 +297,11 @@ def populate_updates(d):
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.1', '0.0.1'),
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.2', '0.1.0'),
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.2', '0.1.1'),
+        Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.2', '0.2.0'),
     ]
     mower_cbtg_update_paths = [
-        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.1.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
-        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.1.1_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.2.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
+        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-0.2.0_fota_v4_sa.lbfrm', ['4.0.0']),
     ]
     populate_device_updates(d, mower_cbtg_versions, mower_cbtg_update_paths)
 
