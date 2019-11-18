@@ -3,10 +3,10 @@ LICENSE = "CLOSED"
 
 inherit allarch
 
-SRC_URI = "git://stash.dss.husqvarnagroup.com/scm/sg/smart-garden-lemonbeat-cuitest.git;protocol=https \
+SRC_URI = "git://stash.dss.husqvarnagroup.com:7999/sg/smart-garden-lemonbeat-cuitest.git;protocol=ssh \
            file://cuitest-tool.sh"
 
-PR = "r1"
+PR = "r2"
 
 RDEPENDS_${PN} = "openocd"
 
