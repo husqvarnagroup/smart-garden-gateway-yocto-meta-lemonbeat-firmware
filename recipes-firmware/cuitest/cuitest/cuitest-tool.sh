@@ -121,7 +121,7 @@ for arg in "$@"; do
     -o|--ppp-stop)
         stop_ppp
         ;;
-    *) printf "Unknown option %s\n" "$1"
+    *) printf "Unknown option %s\\n" "$1"
         ;;
     esac
 done
