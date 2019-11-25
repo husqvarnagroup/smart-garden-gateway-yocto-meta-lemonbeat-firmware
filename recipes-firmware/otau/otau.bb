@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2019-11-15"
+PV = "2019-11-25"
 PR = "r0"
 
 inherit allarch
@@ -130,10 +130,11 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.0'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.2'),
-        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.2',               '2.1.1'),
     ]
     wc_update_paths = [
-        UpdatePath(wc_versions[-1], 'watering_computer-2.1.1_fota_v2_bsa.lbfrm')
+        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_sa.bin', ['2.5.2']),
+        UpdatePath(wc_versions[-1], 'watering_computer-1.1.2_fota_bsa.bin'),
     ]
     populate_device_updates(d, wc_versions, wc_update_paths)
 
