@@ -3,23 +3,25 @@ LICENSE = "CLOSED"
 
 inherit systemd allarch
 
+FIRMWARE_BOOTLOADER_FILE ?= "production.bootloader.sggw_sgrmt1_platform.bin"
+
 SRC_URI = "\
     file://gateway.sggw_sgrmt1_platform.bin \
-    file://production.bootloader.sggw_sgrmt1_platform.bin \
+    file://${FIRMWARE_BOOTLOADER_FILE} \
     file://rm-flashing.service \
     file://rm-flashing.sh \
     file://rm-flashtool.py \
     file://keep.d/rm-flashing \
 "
 
-INC_PR = "r4"
+INC_PR = "r5"
 
 RDEPENDS_${PN} = "reset-rm"
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/${PV}
-    install -m 0755 ${WORKDIR}/gateway.sggw_sgrmt1_platform.bin ${D}${datadir}/gardena/firmware/${PV}/gateway.sggw_sgrmt1_platform.bin
-    install -m 0755 ${WORKDIR}/production.bootloader.sggw_sgrmt1_platform.bin ${D}${datadir}/gardena/firmware/${PV}/production.bootloader.sggw_sgrmt1_platform.bin
+    install -m 0755 ${WORKDIR}/gateway.sggw_sgrmt1_platform.bin ${D}${datadir}/gardena/firmware/${PV}/gateway.bin
+    install -m 0755 ${WORKDIR}/${FIRMWARE_BOOTLOADER_FILE} ${D}${datadir}/gardena/firmware/${PV}/bootloader.bin
 
     cd ${D}${datadir}/gardena/firmware/
     rm -f current
@@ -40,8 +42,8 @@ do_install () {
 }
 
 FILES_${PN} += "\
-    ${datadir}/gardena/firmware/${PV}/gateway.sggw_sgrmt1_platform.bin \
-    ${datadir}/gardena/firmware/${PV}/production.bootloader.sggw_sgrmt1_platform.bin \
+    ${datadir}/gardena/firmware/${PV}/gateway.bin \
+    ${datadir}/gardena/firmware/${PV}/bootloader.bin \
     ${datadir}/gardena/firmware/current \
     ${bindir}/rm-flashing \
     ${systemd_unitdir}/system/rm-flashing.service \
