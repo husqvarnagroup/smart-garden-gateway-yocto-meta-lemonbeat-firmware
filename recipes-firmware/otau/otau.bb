@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-01-23"
+PV = "2020-02-24"
 PR = "r0"
 
 inherit allarch
@@ -164,12 +164,16 @@ def populate_updates(d):
         Version('Gardena-2-DEVICE', '1.0.3', '2.5.2', '1.2.6',                  'ICD1.17_1.1.2'),
         Version('Gardena-2-DEVICE', '1.0.3', '2.5.2', '1.2.5',                  '1.2.1'),
         Version('Gardena-2-DEVICE', '1.0.3', '2.5.2', '1.2.6',                  '1.3.0'),
+        Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.0'),
+        Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.1'),
+        Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.2'),
     ]
     sensor_update_paths = [
-        UpdatePath(sensor_versions[-2], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(sensor_versions[-1], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(sensor_versions[-1], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-1], 'sensor-1.3.0_fota_bsa.bin'),
+        UpdatePath(sensor_versions[-1], 'sensor-2.1.2_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
+        UpdatePath(sensor_versions[-5], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(sensor_versions[-4], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(sensor_versions[-4], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
+        UpdatePath(sensor_versions[-4], 'sensor-1.3.0_fota_bsa.bin'),
     ]
     populate_device_updates(d, sensor_versions, sensor_update_paths)
 
