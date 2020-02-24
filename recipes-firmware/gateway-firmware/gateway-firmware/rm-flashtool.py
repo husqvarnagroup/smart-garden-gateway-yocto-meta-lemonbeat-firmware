@@ -5,9 +5,9 @@ import subprocess
 import tempfile
 
 FIRMWARE_PATH = "/usr/share/gardena/firmware/current/"
-FIRMWARE_BOOTLOADER_FILE = "production.bootloader.sggw_sgrmt1_platform.bin"
+FIRMWARE_BOOTLOADER_FILE = "bootloader.bin"
 FIRMWARE_BOOTLOADER_ADDRESS = 0x0
-FIRMWARE_STACK_FILE = "gateway.sggw_sgrmt1_platform.bin"
+FIRMWARE_STACK_FILE = "gateway.bin"
 FIRMWARE_STACK_ADDRESS = 0x2000
 FIRMWARE_INDIVIDUAL_PRODUCT_DATA_ADDRESS = 0x3fc00
 FLASH_COMMAND_TEMPLATE = "openocd -f board/gardena_radio.cfg -c 'program %s verify exit %s'"
