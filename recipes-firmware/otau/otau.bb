@@ -171,10 +171,10 @@ def populate_updates(d):
     ]
     sensor_update_paths = [
         UpdatePath(sensor_versions[-1], 'sensor-2.1.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
-        UpdatePath(sensor_versions[-5], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(sensor_versions[-4], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(sensor_versions[-4], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-4], 'sensor-1.3.0_fota_bsa.bin'),
+        UpdatePath(sensor_versions[-6], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(sensor_versions[-5], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(sensor_versions[-5], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
+        UpdatePath(sensor_versions[-5], 'sensor-1.3.0_fota_bsa.bin'),
     ]
     populate_device_updates(d, sensor_versions, sensor_update_paths)
 
