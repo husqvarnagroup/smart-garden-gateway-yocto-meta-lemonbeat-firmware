@@ -1,12 +1,12 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-03-07-1"
+PV = "2020-03-28"
 PR = "r0"
 
 inherit allarch
 
-FILES_${PN} = "                                         \
+FILES_${PN} += "                                        \
     ${libdir}/seluxit/otau                              \
     ${datadir}/gardena/firmware/otau                    \
 "
@@ -14,6 +14,7 @@ FILES_${PN} = "                                         \
 SRC_URI = " \
   file://firmware/ \
   file://upgrade_otau.sh \
+  file://fota-loop.sh \
 "
 
 S = "${WORKDIR}"
@@ -25,7 +26,11 @@ python do_install () {
 
 do_install_base() {
     install -d ${D}${datadir}/gardena/firmware/otau/version
+    install -d ${D}${datadir}/gardena/firmware/otau/version_loop
     cp -r firmware upgrade_otau.sh ${D}${datadir}/gardena/firmware/otau
+
+    install -d ${D}${bindir}
+    install -m 0755 fota-loop.sh ${D}${bindir}/fota-loop
 
     # Compatiblity: Make files available under path hard-coded in Shadoway
     # TODO: Remove symlink once SG-12422 is implemented
@@ -132,11 +137,19 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.5',               '1.1.2'),
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.2',               '2.1.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.4.2',               '2.2.0'),
+        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.5.2',               '2.3.0'),
     ]
     wc_update_paths = [
-        UpdatePath(wc_versions[-1], 'watering_computer-2.2.0_fota_v2_bsa.lbfrm')
+        UpdatePath(wc_versions[-1], 'watering_computer-2.3.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(wc_versions[-1], 'watering_computer-2.3.0_fota_v2_bsa.lbfrm')
     ]
     populate_device_updates(d, wc_versions, wc_update_paths)
+
+    populate_device_updates(
+        d,
+        [wc_versions[-1]],
+        [UpdatePath(wc_versions[-2], 'watering_computer-2.2.0_fota_v4_sa.lbfrm', ['4.0.0'])],
+        "version_loop")
 
     sensor_versions = [
         Version('Gardena-2-DEVICE', '1.0.3', '2.5.0', '1.2.1-4674',             'ICD1.16_1.0.1.291'),
@@ -168,15 +181,21 @@ def populate_updates(d):
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.1'),
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.2'),
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.3'),
+        Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.2',                  '2.2.0'),
     ]
     sensor_update_paths = [
-        UpdatePath(sensor_versions[-1], 'sensor-2.1.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.2']),
-        UpdatePath(sensor_versions[-6], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(sensor_versions[-5], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(sensor_versions[-5], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(sensor_versions[-5], 'sensor-1.3.0_fota_bsa.bin'),
+        UpdatePath(sensor_versions[-1], 'sensor-2.2.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(sensor_versions[-7], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(sensor_versions[-6], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(sensor_versions[-6], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
+        UpdatePath(sensor_versions[-6], 'sensor-1.3.0_fota_bsa.bin'),
     ]
     populate_device_updates(d, sensor_versions, sensor_update_paths)
+    populate_device_updates(
+        d,
+        [sensor_versions[-1]],
+        [UpdatePath(sensor_versions[-2], 'sensor-2.1.3_fota_v4_sa.lbfrm', ['4.0.0'])],
+        "version_loop")
 
     mower_versions = [
         Version('Gardena-3-DEVICE', 'test',  '2.4.2', '1.2.0-4247',             'ICD1.16_0.0.0'),
@@ -197,13 +216,26 @@ def populate_updates(d):
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.5.2'),
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.5.3'),
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.7.0'),
+        Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.7.1'),
+    ]
+    mower_versions_do_not_upgrade = [
+        Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6', '1.7.0')
     ]
     mower_update_paths = [
-        UpdatePath(mower_versions[-1], 'mower-1.7.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(mower_versions[-1], 'mower-1.7.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(mower_versions[-1], 'mower-1.7.0_fota_bsa.bin'),
+        UpdatePath(mower_versions[-1], 'mower-1.7.1_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(mower_versions[-1], 'mower-1.7.1_fota_sa.bin', ['2.5.2']),
+        UpdatePath(mower_versions[-1], 'mower-1.7.1_fota_bsa.bin'),
     ]
-    populate_device_updates(d, mower_versions, mower_update_paths)
+    populate_device_updates(
+        d,
+        [x for x in mower_versions if x not in mower_versions_do_not_upgrade],
+        mower_update_paths
+    )
+    populate_device_updates(
+        d,
+        [mower_versions[-1]],
+        [UpdatePath(mower_versions[-2], 'mower-1.7.0_fota_a.bin', ['2.5.2'])],
+        "version_loop")
 
     epp_versions = [
         Version('Gardena-4-DEVICE', '0.0.1', '2.5.2', '1.2.1-sg-4917',          '0.0.1-44'),
@@ -275,13 +307,18 @@ def populate_updates(d):
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.2.1'),
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.3.0'),
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.3.1'),
+        Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.5.2', '2.4.0'),
     ]
     ic24_update_paths = [
-        UpdatePath(ic24_versions[-1], 'ic24-2.3.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.4.0']),
-        UpdatePath(ic24_versions[-1], 'ic24-2.3.1_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(ic24_versions[-1], 'ic24-2.3.1_fota_v2_bsa.lbfrm'),
+        UpdatePath(ic24_versions[-1], 'ic24-2.4.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(ic24_versions[-1], 'ic24-2.4.0_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, ic24_versions, ic24_update_paths)
+    populate_device_updates(
+        d,
+        [ic24_versions[-1]],
+        [UpdatePath(ic24_versions[-2], 'ic24-2.3.1_fota_v4_sa.lbfrm', ['4.0.0'])],
+        "version_loop")
 
     power_versions = [
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.5',      'ICD1.17_0.1.0'),
@@ -294,11 +331,18 @@ def populate_updates(d):
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      'ICD1.17_1.0.1'),
         Version('Gardena-7-DEVICE', '0.0.1', '2.5.2', '1.2.6',      '1.1.0'),
         Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.4.2',      '2.2.0'),
+        Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.5.2',      '2.3.0'),
     ]
     power_update_paths = [
-        UpdatePath(power_versions[-1], 'power-2.2.0_fota_v2_bsa.lbfrm')
+        UpdatePath(power_versions[-1], 'power-2.3.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(power_versions[-1], 'power-2.3.0_fota_v2_bsa.lbfrm')
     ]
     populate_device_updates(d, power_versions, power_update_paths)
+    populate_device_updates(
+        d,
+        [power_versions[-1]],
+        [UpdatePath(power_versions[-2], 'power-2.2.0_fota_v4_sa.lbfrm', ['4.0.0'])],
+        "version_loop")
 
     mower_cbtg_versions = [
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.4.1', '0.0.1'),
@@ -320,7 +364,7 @@ def populate_updates(d):
     ]
     populate_device_updates(d, mower_cbtg_versions, mower_cbtg_update_paths)
 
-def populate_device_updates(d, versions, update_paths):
+def populate_device_updates(d, versions, update_paths, version_dir="version"):
     """
     Create file structure as expected by Shadoway.
 
@@ -360,7 +404,7 @@ def populate_device_updates(d, versions, update_paths):
         if from_version not in all_possible_update_paths:
             bb.error("Failed to find an update path for {}".format(from_version))
 
-    ver_dir = d.getVar('D',d,1) + d.getVar('datadir',d,1) + "/gardena/firmware/otau/version"
+    ver_dir = d.getVar('D',d,1) + d.getVar('datadir',d,1) + "/gardena/firmware/otau/" + version_dir
     for from_version, update_path in all_possible_update_paths.items():
         if from_version == update_path.version:
             continue
