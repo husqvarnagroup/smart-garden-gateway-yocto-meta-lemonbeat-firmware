@@ -200,13 +200,21 @@ def populate_updates(d):
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.5.2'),
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.5.3'),
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.7.0'),
+        Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6',                  '1.7.1'),
+    ]
+    mower_versions_do_not_upgrade = [
+        Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6', '1.7.0')
     ]
     mower_update_paths = [
-        UpdatePath(mower_versions[-1], 'mower-1.7.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(mower_versions[-1], 'mower-1.7.0_fota_sa.bin', ['2.5.2']),
-        UpdatePath(mower_versions[-1], 'mower-1.7.0_fota_bsa.bin'),
+        UpdatePath(mower_versions[-1], 'mower-1.7.1_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(mower_versions[-1], 'mower-1.7.1_fota_sa.bin', ['2.5.2']),
+        UpdatePath(mower_versions[-1], 'mower-1.7.1_fota_bsa.bin'),
     ]
-    populate_device_updates(d, mower_versions, mower_update_paths)
+    populate_device_updates(
+        d,
+        [x for x in mower_versions if x not in mower_versions_do_not_upgrade],
+        mower_update_paths
+    )
 
     epp_versions = [
         Version('Gardena-4-DEVICE', '0.0.1', '2.5.2', '1.2.1-sg-4917',          '0.0.1-44'),
