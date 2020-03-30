@@ -2,7 +2,7 @@ DESCRIPTION = "Firmware images and update rules for the GARDENA smart system dev
 LICENSE = "CLOSED"
 
 PV = "2020-03-30"
-PR = "r0"
+PR = "r1"
 
 inherit allarch
 
