@@ -259,11 +259,10 @@ def populate_updates(d):
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.1',                  'ICD1.17_1.0.0'),
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.4',                  'ICD1.17_1.0.4'),
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.5',                  'ICD1.17_1.0.5'),
+        Version('Gardena-4-DEVICE', '0.0.6', '4.0.0', '1.5.2',                  '2.0.0'),
     ]
     epp_update_paths = [
-        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
-        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
-        UpdatePath(epp_versions[-1], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin'),
+        UpdatePath(epp_versions[-1], 'epp-2.0.0_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, epp_versions, epp_update_paths)
 
