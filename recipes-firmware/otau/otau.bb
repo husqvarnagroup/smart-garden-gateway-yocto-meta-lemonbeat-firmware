@@ -1,8 +1,8 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-03-30"
-PR = "r1"
+PV = "2020-05-09"
+PR = "r0"
 
 inherit allarch
 
@@ -265,6 +265,11 @@ def populate_updates(d):
         UpdatePath(epp_versions[-1], 'epp-2.0.0_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, epp_versions, epp_update_paths)
+    populate_device_updates(
+        d,
+        [epp_versions[-1]],
+        [UpdatePath(epp_versions[-2], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin')],
+        "version_loop")
 
     battery_versions = [
         Version('Gardena-5-DEVICE', '0.0.1', '2.5.2', '1.2.6', 'ICD1.17_1.1.0'),
