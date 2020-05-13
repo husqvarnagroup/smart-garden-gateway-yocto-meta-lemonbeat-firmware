@@ -1,0 +1,27 @@
+SUMMARY = "Radio Module Test Firmware"
+LICENSE = "CLOSED"
+
+inherit systemd allarch
+
+SRC_URI = "\
+    file://rm-test-firmware.bin \
+    file://rm-test-firmware.service \
+"
+
+RDEPENDS_${PN} = "openocd"
+
+INC_PR = "r0"
+
+do_install () {
+    install -d ${D}${datadir}/gardena/firmware/
+    install -m 0755 ${WORKDIR}/rm-test-firmware.bin ${D}${datadir}/gardena/firmware/rm-test.bin
+
+    install -d ${D}${systemd_unitdir}/system
+    install -m 0644 ${WORKDIR}/rm-test-firmware.service ${D}${systemd_unitdir}/system
+}
+
+FILES_${PN} += "\
+    ${datadir}/gardena/firmware/rm-test.bin \
+"
+
+SYSTEMD_SERVICE_${PN} += "rm-test-firmware.service"
