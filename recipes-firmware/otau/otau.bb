@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-05-09"
+PV = "2020-05-16"
 PR = "r0"
 
 inherit allarch
@@ -111,6 +111,7 @@ def populate_updates(d):
 
 
     wc_versions = [
+        Version('Gardena-1-DEVICE', '0.3.2', '2.4.7', '1.2.0-4349',          'ICD1.16_1.0.0.121'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.0', '1.2.1-4674',          'ICD1.16_1.0.1.128'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.0', '1.2.1-4674',          'ICD1.16_1.0.1.129'),
         Version('Gardena-1-DEVICE', '0.3.5', '2.5.2', '1.2.1-4706',          'ICD1.16_1.0.1.130'),
