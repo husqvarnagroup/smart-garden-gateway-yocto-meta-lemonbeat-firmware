@@ -25,7 +25,4 @@ else
   cp -rpa Gardena-* "${version_dir}"/
 fi
 
-# Restart shadoway if running (or an approximation of "running")
-if systemctl is-active --quiet shadoway.service; then
-  systemctl restart shadoway.service
-fi
+systemctl try-restart shadoway.service
