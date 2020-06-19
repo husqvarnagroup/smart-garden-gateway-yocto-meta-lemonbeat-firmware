@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-05-28-1"
+PV = "2020-06-19-1"
 PR = "r1"
 
 inherit allarch
@@ -262,18 +262,14 @@ def populate_updates(d):
         Version('Gardena-4-DEVICE', '0.0.6', '2.5.2', '1.2.5',                  'ICD1.17_1.0.5'),
         Version('Gardena-4-DEVICE', '0.0.6', '4.0.0', '1.5.2',                  '2.0.0'),
         Version('Gardena-4-DEVICE', '0.0.6', '4.0.0', '1.5.2',                  '2.0.1'),
+        Version('Gardena-4-DEVICE', '0.0.6', '4.0.0', '1.5.2',                  '2.0.2'),
     ]
     epp_update_paths = [
-        UpdatePath(epp_versions[-1], 'epp-2.0.1_fota_v4_a.lbfrm', ['4.0.0'], ['2.0.0']),
-        UpdatePath(epp_versions[-1], 'epp-2.0.1_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(epp_versions[-1], 'epp-2.0.1_fota_v2_bsa.lbfrm'),
+        UpdatePath(epp_versions[-4], 'epp-release_ICD1.17_1.0.5_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(epp_versions[-4], 'epp-release_ICD1.17_1.0.5_fota_sa.bin', ['2.5.2']),
+        UpdatePath(epp_versions[-4], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin'),
     ]
     populate_device_updates(d, epp_versions, epp_update_paths)
-    populate_device_updates(
-        d,
-        [epp_versions[-1]],
-        [UpdatePath(epp_versions[-3], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin')],
-        "version_loop")
 
     battery_versions = [
         Version('Gardena-5-DEVICE', '0.0.1', '2.5.2', '1.2.6', 'ICD1.17_1.1.0'),
