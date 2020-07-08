@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-07-01"
+PV = "2020-07-08"
 PR = "r0"
 
 inherit allarch
@@ -376,6 +376,17 @@ def populate_updates(d):
         [mower_cbtg_versions[-1]],
         [UpdatePath(mower_cbtg_versions[-2], 'mower_cbtg-1.1.0_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
+
+    capacitive_moisture_sensor_versions = [
+        Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.2', '0.0.1'),
+        Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.2', '0.0.2'),
+        Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.2', '0.0.3'),
+    ]
+    capacitive_moisture_sensor_update_paths = [
+        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-0.0.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.2']),
+        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-0.0.3_fota_v4_sa.lbfrm', ['4.0.0']),
+    ]
+    populate_device_updates(d, capacitive_moisture_sensor_versions, capacitive_moisture_sensor_update_paths)
 
 def populate_device_updates(d, versions, update_paths, version_dir="version"):
     """
