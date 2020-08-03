@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-07-09"
+PV = "2020-08-03"
 PR = "r0"
 
 inherit allarch
@@ -186,11 +186,18 @@ def populate_updates(d):
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.2',                  '2.2.0'),
     ]
     sensor_update_paths = [
-        UpdatePath(sensor_versions[-1], 'sensor-2.2.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.2']),
         UpdatePath(sensor_versions[-1], 'sensor-2.2.0_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(sensor_versions[-1], 'sensor-2.2.0_fota_v2_bsa.lbfrm'),
+        UpdatePath(sensor_versions[-7], 'sensor-1.2.1_fota_a.bin', ['2.5.2'], ['1.2.5']),
+        UpdatePath(sensor_versions[-6], 'sensor-1.3.0_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(sensor_versions[-6], 'sensor-1.3.0_fota_sa.bin', ['2.5.2']),
+        UpdatePath(sensor_versions[-6], 'sensor-1.3.0_fota_bsa.bin'),
     ]
     populate_device_updates(d, sensor_versions, sensor_update_paths)
+    populate_device_updates(
+        d,
+        [sensor_versions[-1]],
+        [UpdatePath(sensor_versions[-2], 'sensor-2.1.3_fota_v4_sa.lbfrm', ['4.0.0'])],
+        "version_loop")
 
     mower_versions = [
         Version('Gardena-3-DEVICE', 'test',  '2.4.2', '1.2.0-4247',             'ICD1.16_0.0.0'),
