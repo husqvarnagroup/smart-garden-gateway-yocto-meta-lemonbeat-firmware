@@ -220,8 +220,8 @@ def populate_updates(d):
         Version('Gardena-3-DEVICE', '3.0.0', '2.5.2', '1.2.6', '1.7.1')
     ]
     mower_cbt2_update_paths = [
-        UpdatePath(mower_cbt2_versions[-1], 'mower_cbt2-2.0.1_fota_v4_a.lbfrm', ['2.5.2'], ['1.2.6']),
-        UpdatePath(mower_cbt2_versions[-1], 'mower_cbt2-2.0.1_fota_v4_sa.lbfrm', ['2.5.2']),
+        UpdatePath(mower_cbt2_versions[-1], 'mower_cbt2-2.0.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(mower_cbt2_versions[-1], 'mower_cbt2-2.0.1_fota_v4_sa.lbfrm', ['4.0.0']),
         UpdatePath(mower_cbt2_versions[-1], 'mower_cbt2-2.0.1_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(
