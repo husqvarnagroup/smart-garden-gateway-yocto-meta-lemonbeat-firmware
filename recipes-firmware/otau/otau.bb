@@ -288,7 +288,7 @@ def populate_updates(d):
     populate_device_updates(
         d,
         [epp_versions[-1]],
-        [UpdatePath(epp_versions[-5], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin')],
+        [UpdatePath(epp_versions[-6], 'epp-release_ICD1.17_1.0.5_fota_bsa.bin')],
         "version_loop")
 
     battery_versions = [
