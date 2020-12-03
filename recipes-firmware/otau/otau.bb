@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2020-11-30"
+PV = "2020-12-03"
 PR = "r0"
 
 inherit allarch
@@ -236,20 +236,12 @@ def populate_updates(d):
         UpdatePath(mower_versions[-1], 'mower_cbt2-2.0.2_fota_v2_bsa.lbfrm'),
     ]
 
-    populate_device_updates(d, mower_versions[0:3], mower_update_paths_to_171)
-    populate_device_updates(d, mower_versions[3:18], mower_update_paths_to_201)
-    populate_device_updates(d, mower_versions[18:19], mower_update_paths_to_202)
+    populate_device_updates(d, mower_versions[0:17], mower_update_paths_to_171)
 
     populate_device_updates(
         d,
-        [mower_versions[-2]],
-        [UpdatePath(mower_versions[-4], 'mower-1.7.0_fota_bsa.bin')],
-        "version_loop")
-
-    populate_device_updates(
-        d,
-        [mower_versions[-1]],
-        [UpdatePath(mower_versions[-3], 'mower-1.7.1_fota_bsa.bin')],
+        [mower_versions[-3]],
+        [UpdatePath(mower_versions[-5], 'mower-1.5.3_fota_a.bin')],
         "version_loop")
 
     epp_versions = [
