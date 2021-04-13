@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2021-01-08"
+PV = "2021-04-13"
 PR = "r0"
 
 inherit allarch
@@ -218,28 +218,31 @@ def populate_updates(d):
         Version('Gardena-3-DEVICE', '3.0.0', '4.0.0', '1.5.3',                  '2.0.2'),
         Version('Gardena-3-DEVICE', '3.0.0', '4.0.0', '1.5.3',                  '2.1.0'),
         Version('Gardena-3-DEVICE', '3.0.0', '4.0.0', '1.5.3',                  '2.1.1'),
+        Version('Gardena-3-DEVICE', '3.0.0', '4.0.0', '1.5.3',                  '2.1.3'),
     ]
 
     mower_update_paths_to_171 = [
-        UpdatePath(mower_versions[-5], 'mower-1.7.1_fota_a.bin', ['2.5.2'], ['1.2.6']),
-        UpdatePath(mower_versions[-5], 'mower-1.7.1_fota_sa.bin', ['2.5.2']),
-        UpdatePath(mower_versions[-5], 'mower-1.7.1_fota_bsa.bin'),
+        UpdatePath(mower_versions[-6], 'mower-1.7.1_fota_a.bin', ['2.5.2'], ['1.2.6']),
+        UpdatePath(mower_versions[-6], 'mower-1.7.1_fota_sa.bin', ['2.5.2']),
+        UpdatePath(mower_versions[-6], 'mower-1.7.1_fota_bsa.bin'),
     ]
 
-    mower_update_paths_to_211 = [
-        UpdatePath(mower_versions[-1], 'mower_cbt2-2.1.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
-        UpdatePath(mower_versions[-1], 'mower_cbt2-2.1.1_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(mower_versions[-1], 'mower_cbt2-2.1.1_fota_v2_bsa.lbfrm'),
+    mower_update_paths_to_213 = [
+        UpdatePath(mower_versions[-1], 'mower_cbt2-2.1.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(mower_versions[-1], 'mower_cbt2-2.1.3_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(mower_versions[-1], 'mower_cbt2-2.1.3_fota_v2_bsa.lbfrm'),
     ]
 
+    # Update path for 1.2.0 and lower to 1.7.1
     populate_device_updates(d, mower_versions[0:3], mower_update_paths_to_171)
-    populate_device_updates(d, mower_versions[3:20], mower_update_paths_to_211)
 
+    # Update path for >1.2.0 to 2.1.3
+    populate_device_updates(d, mower_versions[3:], mower_update_paths_to_213)
 
     populate_device_updates(
         d,
         [mower_versions[-1]],
-        [UpdatePath(mower_versions[-5], 'mower-1.7.1_fota_bsa.bin')],
+        [UpdatePath(mower_versions[-2], 'mower_cbt2-2.1.1_fota_v4_sa.lbfrm'), ['4.0.0']],
         "version_loop")
 
     epp_versions = [
@@ -380,16 +383,17 @@ def populate_updates(d):
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.5.2', '1.3.0'),
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.5.3', '2.1.0'),
         Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.5.3', '2.1.1'),
+        Version('Gardena-9-DEVICE', '1.0.0', '4.0.0', '1.5.3', '2.1.3'),
     ]
     mower_cbtg_update_paths = [
-        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-2.1.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
-        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-2.1.1_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-2.1.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(mower_cbtg_versions[-1], 'mower_cbtg-2.1.3_fota_v4_sa.lbfrm', ['4.0.0']),
     ]
-    populate_device_updates(d, mower_cbtg_versions[0:14], mower_cbtg_update_paths)
+    populate_device_updates(d, mower_cbtg_versions, mower_cbtg_update_paths)
     populate_device_updates(
         d,
         [mower_cbtg_versions[-1]],
-        [UpdatePath(mower_cbtg_versions[-4], 'mower_cbtg-1.2.0_fota_v4_sa.lbfrm', ['4.0.0'])],
+        [UpdatePath(mower_cbtg_versions[-2], 'mower_cbtg-2.1.1_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
 
     capacitive_moisture_sensor_versions = [
