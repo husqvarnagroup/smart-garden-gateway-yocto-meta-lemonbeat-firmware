@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2021-06-15"
+PV = "2021-06-16"
 PR = "r0"
 
 inherit allarch
@@ -188,12 +188,17 @@ def populate_updates(d):
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.3'),
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.2',                  '2.2.0'),
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.3',                  '2.2.1'),
+        Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.3',                  '2.3.0'),
     ]
     sensor_update_paths = [
-        UpdatePath(sensor_versions[-1], 'sensor-2.2.1_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(sensor_versions[-1], 'sensor-2.2.1_fota_v2_bsa.lbfrm'),
+        UpdatePath(sensor_versions[-1], 'sensor-2.3.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(sensor_versions[-1], 'sensor-2.3.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(sensor_versions[-1], 'sensor-2.3.0_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, sensor_versions, sensor_update_paths)
+
+    # FOTA loop for sensor I not implemented, because after updating to 2.2.1, the GW can no longer
+    # know which HW version the sensor is made of and therefore can not figure out the correct downgrade.
 
     mower_versions = [
         Version('Gardena-3-DEVICE', 'test',  '2.4.2', '1.2.0-4247',             'ICD1.16_0.0.0'),
