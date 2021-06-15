@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2021-06-14-3"
+PV = "2021-06-15"
 PR = "r0"
 
 inherit allarch
@@ -141,10 +141,10 @@ def populate_updates(d):
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.5.2',               '2.3.0'),
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.5.2',               '2.3.1'),
         Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.5.2',               '2.4.0'),
-        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.5.2',               '2.4.1'),
+        Version('Gardena-1-DEVICE', '0.3.5', '4.0.0', '1.5.3',               '2.4.1'),
     ]
     wc_update_paths = [
-        UpdatePath(wc_versions[-1], 'watering_computer-2.4.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.2']),
+        UpdatePath(wc_versions[-1], 'watering_computer-2.4.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
         UpdatePath(wc_versions[-1], 'watering_computer-2.4.1_fota_v4_sa.lbfrm', ['4.0.0']),
         UpdatePath(wc_versions[-1], 'watering_computer-2.4.1_fota_v2_bsa.lbfrm')
     ]
@@ -153,7 +153,7 @@ def populate_updates(d):
     populate_device_updates(
         d,
         [wc_versions[-1]],
-        [UpdatePath(wc_versions[-2], 'watering_computer-2.4.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.2'])],
+        [UpdatePath(wc_versions[-2], 'watering_computer-2.4.0_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
 
     sensor_versions = [
@@ -328,10 +328,10 @@ def populate_updates(d):
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.4.0', '2.3.1'),
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.5.2', '2.4.0'),
         Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.5.2', '2.4.1'),
-        Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.5.2', '2.4.2'),
+        Version('Gardena-6-DEVICE', '0.0.0', '4.0.0', '1.5.3', '2.4.2'),
     ]
     ic24_update_paths = [
-        UpdatePath(ic24_versions[-1], 'ic24-2.4.2_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.2']),
+        UpdatePath(ic24_versions[-1], 'ic24-2.4.2_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
         UpdatePath(ic24_versions[-1], 'ic24-2.4.2_fota_v4_sa.lbfrm', ['4.0.0']),
         UpdatePath(ic24_versions[-1], 'ic24-2.4.2_fota_v2_bsa.lbfrm'),
     ]
@@ -339,7 +339,7 @@ def populate_updates(d):
     populate_device_updates(
         d,
         [ic24_versions[-1]],
-        [UpdatePath(ic24_versions[-2], 'ic24-2.4.1_fota_v4_a.lbfrm', ['4.0.0'])],
+        [UpdatePath(ic24_versions[-2], 'ic24-2.4.1_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
 
     power_versions = [
@@ -356,10 +356,10 @@ def populate_updates(d):
         Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.5.2',      '2.3.0'),
         Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.5.2',      '2.3.1'),
         Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.5.2',      '2.3.2'),
-        Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.5.2',      '2.3.3'),
+        Version('Gardena-7-DEVICE', '0.0.1', '4.0.0', '1.5.3',      '2.3.3'),
     ]
     power_update_paths = [
-        UpdatePath(power_versions[-1], 'power-2.3.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.2']),
+        UpdatePath(power_versions[-1], 'power-2.3.3_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
         UpdatePath(power_versions[-1], 'power-2.3.3_fota_v4_sa.lbfrm', ['4.0.0']),
         UpdatePath(power_versions[-1], 'power-2.3.3_fota_v2_bsa.lbfrm')
     ]
@@ -367,7 +367,7 @@ def populate_updates(d):
     populate_device_updates(
         d,
         [power_versions[-1]],
-        [UpdatePath(power_versions[-2], 'power-2.3.2_fota_v4_a.lbfrm', ['4.0.0'])],
+        [UpdatePath(power_versions[-2], 'power-2.3.2_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
 
     mower_cbtg_versions = [
