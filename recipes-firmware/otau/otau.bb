@@ -1,8 +1,8 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2021-06-15"
-PR = "r0"
+PV = "2021-06-16"
+PR = "r1"
 
 inherit allarch
 
@@ -188,12 +188,17 @@ def populate_updates(d):
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.4.2',                  '2.1.3'),
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.2',                  '2.2.0'),
         Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.3',                  '2.2.1'),
+        Version('Gardena-2-DEVICE', '1.0.3', '4.0.0', '1.5.3',                  '2.3.0'),
     ]
     sensor_update_paths = [
-        UpdatePath(sensor_versions[-1], 'sensor-2.2.1_fota_v4_sa.lbfrm', ['4.0.0']),
-        UpdatePath(sensor_versions[-1], 'sensor-2.2.1_fota_v2_bsa.lbfrm'),
+        UpdatePath(sensor_versions[-1], 'sensor-2.3.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(sensor_versions[-1], 'sensor-2.3.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(sensor_versions[-1], 'sensor-2.3.0_fota_v2_bsa.lbfrm'),
     ]
     populate_device_updates(d, sensor_versions, sensor_update_paths)
+
+    # FOTA loop for sensor I not implemented, because after updating to 2.2.1, the GW can no longer
+    # know which HW version the sensor is made of and therefore can not figure out the correct downgrade.
 
     mower_versions = [
         Version('Gardena-3-DEVICE', 'test',  '2.4.2', '1.2.0-4247',             'ICD1.16_0.0.0'),
@@ -408,16 +413,17 @@ def populate_updates(d):
         Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '0.2.0'),
         Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.0.0'),
         Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.1.0'),
+        Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.1.1'),
     ]
     capacitive_moisture_sensor_update_paths = [
-        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.1.0_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
-        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.1.0_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.1.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.1.1_fota_v4_sa.lbfrm', ['4.0.0']),
     ]
     populate_device_updates(d, capacitive_moisture_sensor_versions, capacitive_moisture_sensor_update_paths)
     populate_device_updates(
         d,
         [capacitive_moisture_sensor_versions[-1]],
-        [UpdatePath(capacitive_moisture_sensor_versions[-2], 'capacitive_moisture_sensor-1.0.0_fota_v4_sa.lbfrm', ['4.0.0'])],
+        [UpdatePath(capacitive_moisture_sensor_versions[-2], 'capacitive_moisture_sensor-1.1.0_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
 
 def populate_device_updates(d, versions, update_paths, version_dir="version"):
