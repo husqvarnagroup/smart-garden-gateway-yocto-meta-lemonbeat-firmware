@@ -1,54 +1,29 @@
 #!/bin/sh
 # Author: 2018 Andrej Gessel <andrej.gessel@husqvarnagroup.com>
-set -eu
 
-REPEAT_COUNT=5
+# shellcheck disable=SC2039
+set -eu -o pipefail
+
 FIRMWARE_PATH="/usr/share/gardena/firmware/"
 FIRMWARE="gateway_cui.bin"
 FIRMWARE_DUMP="gateway_dump.bin"
 
 help() {
-	printf "Usage: %s <option>\\n" "$0"
-	printf "Options:\\n"
-	printf "\\t--setup\\tSetup cui test firmware. ppp will be stopped, \\n"
-	printf "\\t\\tcurrent radio module firmware dumped amd cui test firmware\\n"
-	printf "\\t\\tflashed.\\n"
-	printf "\\t--teardown\\tTear down cui testing. Flashing dumped firmware to\\n"
-	printf "\\t\\tradio module and reenable ppp daemon.\\n"
-	printf "\\t--help\\tPrint this help message.\\n"
-	printf "If something went wrong, you can repeat single commands:\\n"
-	printf "\\t--dump\\tDump current firmware from module into file\\n"
-	printf "\\t\\t%s.\\n" "$FIRMWARE_PATH$FIRMWARE_DUMP"
-	printf "\\t--flash-dump\\tFlash dumped firmware, if exists.\\n"
-	printf "\\t--flash-cuitest\\tFlash cui test firmware: %s\\n" "$FIRMWARE_PATH$FIRMWARE"
-	printf "\\t--ppp-start\\tStart ppp daemon\\n"
-	printf "\\t--ppp-stop\\tStop ppp daemon\\n"
-}
-
-call_checked() {
-	status=0
-	"$@" || status=$?
-	if [ $status -ne 0 ]; then
-		echo "error with $1" >&2
-	fi
-	return $status
-}
-
-# $1 count
-# $2 command
-# return 0 if ok
-call_repeated() {
-	count=$1
-	shift
-	for _ in $(seq 0 "$count")
-	do
-		status=0
-		call_checked "$@" || status=$?
-		if [ $status -eq 0 ]; then
-			return 0
-		fi
-	done
-	return 1
+    printf "Usage: %s <option>\\n" "$0"
+    printf "Options:\\n"
+    printf "\\t--setup\\tSetup cui test firmware. ppp will be stopped, \\n"
+    printf "\\t\\tcurrent radio module firmware dumped amd cui test firmware\\n"
+    printf "\\t\\tflashed.\\n"
+    printf "\\t--teardown\\tTear down cui testing. Flashing dumped firmware to\\n"
+    printf "\\t\\tradio module and reenable ppp daemon.\\n"
+    printf "\\t--help\\tPrint this help message.\\n"
+    printf "If something went wrong, you can repeat single commands:\\n"
+    printf "\\t--dump\\tDump current firmware from module into file\\n"
+    printf "\\t\\t%s.\\n" "$FIRMWARE_PATH$FIRMWARE_DUMP"
+    printf "\\t--flash-dump\\tFlash dumped firmware, if exists.\\n"
+    printf "\\t--flash-cuitest\\tFlash cui test firmware: %s\\n" "$FIRMWARE_PATH$FIRMWARE"
+    printf "\\t--ppp-start\\tStart ppp daemon\\n"
+    printf "\\t--ppp-stop\\tStop ppp daemon\\n"
 }
 
 reset_rm() {
@@ -56,37 +31,37 @@ reset_rm() {
 }
 
 stop_ppp() {
-	call_repeated $REPEAT_COUNT systemctl stop ppp
-	call_repeated $REPEAT_COUNT systemctl disable ppp
+    systemctl stop ppp
+    systemctl disable ppp
 }
 
 start_ppp() {
-	call_repeated $REPEAT_COUNT systemctl enable ppp
-	call_repeated $REPEAT_COUNT systemctl start ppp
+    systemctl enable ppp
+    systemctl start ppp
 }
 
 dump_firmware() {
-	call_repeated $REPEAT_COUNT openocd -f board/gardena_radio.cfg -c "init; flash read_bank 0 $FIRMWARE_PATH$FIRMWARE_DUMP; exit"
+    openocd -f board/gardena_radio.cfg -c "init; flash read_bank 0 $FIRMWARE_PATH$FIRMWARE_DUMP; exit"
 }
 
 flash_firmware() {
-	filename=$FIRMWARE_PATH$1
-	if [ ! -s "$filename" ]; then
-		printf "File '%s' doesn't exist or is empty." "$filename"
-		return 1
-	fi
-	call_repeated $REPEAT_COUNT openocd -f board/gardena_radio.cfg -c "program $filename; exit"
-	reset_rm
+    filename=$FIRMWARE_PATH$1
+    if [ ! -s "$filename" ]; then
+        printf "File '%s' doesn't exist or is empty." "$filename"
+        return 1
+    fi
+    openocd -f board/gardena_radio.cfg -c "program $filename; exit"
+    reset_rm
 }
 
 setup() {
-	stop_ppp
-	dump_firmware $FIRMWARE_DUMP
-	flash_firmware $FIRMWARE
+    stop_ppp
+    dump_firmware $FIRMWARE_DUMP
+    flash_firmware $FIRMWARE
 }
 
 teardown() {
-	flash_firmware $FIRMWARE_DUMP
+    flash_firmware $FIRMWARE_DUMP
 }
 
 if [ $# -eq 0 ]; then
