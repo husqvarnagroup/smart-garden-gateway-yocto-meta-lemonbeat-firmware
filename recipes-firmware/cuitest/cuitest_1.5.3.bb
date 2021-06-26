@@ -9,7 +9,7 @@ SRC_URI = " \
     file://sgrmt1_bootloader.bin \
 "
 
-PR = "r0"
+PR = "r1"
 
 RDEPENDS_${PN} = "openocd"
 

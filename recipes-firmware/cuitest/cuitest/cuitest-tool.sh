@@ -31,11 +31,15 @@ reset_rm() {
 }
 
 stop_ppp() {
+    journalctl --rotate
+    journalctl --vacuum-size=1
     systemctl stop ppp
     systemctl disable ppp
 }
 
 start_ppp() {
+    journalctl --rotate
+    journalctl --vacuum-size=1
     systemctl enable ppp
     systemctl start ppp
 }
