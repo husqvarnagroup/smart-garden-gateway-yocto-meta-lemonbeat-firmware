@@ -9,9 +9,12 @@ SRC_URI = " \
     file://sgrmt1_bootloader.bin \
 "
 
-PR = "r1"
+PR = "r2"
 
-RDEPENDS_${PN} = "openocd"
+RDEPENDS_${PN} = " \
+    gateway-firmware \
+    openocd \
+"
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/
