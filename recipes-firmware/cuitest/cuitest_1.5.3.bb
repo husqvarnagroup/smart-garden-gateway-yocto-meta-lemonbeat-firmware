@@ -9,7 +9,7 @@ SRC_URI = " \
     file://sgrmt1_bootloader.bin \
 "
 
-PR = "r2"
+PR = "r3"
 
 RDEPENDS_${PN} = " \
     gateway-firmware \
