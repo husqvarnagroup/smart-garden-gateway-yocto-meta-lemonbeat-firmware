@@ -8,7 +8,7 @@ FIRMWARE_PATH="/usr/share/gardena/firmware/"
 FIRMWARE="gateway_cui.bin"
 
 help() {
-    printf "Usage: $0 <option>
+    echo "Usage: $0 <option>
 Options:
   --setup Stop PPP daemon and flash CUI test firmware.
   --teardown Flash productive dongle firmware and restart PPP daemon.
