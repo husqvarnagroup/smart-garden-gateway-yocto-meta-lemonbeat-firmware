@@ -14,9 +14,12 @@ SRC_URI = "\
     file://keep.d/rm-flashing \
 "
 
-INC_PR = "r5"
+INC_PR = "r6"
 
-RDEPENDS_${PN} = "reset-rm"
+RDEPENDS_${PN} = " \
+    python3-io \
+    reset-rm \
+"
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/${PV}
