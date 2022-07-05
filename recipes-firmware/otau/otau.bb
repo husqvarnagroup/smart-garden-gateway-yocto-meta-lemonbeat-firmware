@@ -1,7 +1,7 @@
 DESCRIPTION = "Firmware images and update rules for the GARDENA smart system devices"
 LICENSE = "CLOSED"
 
-PV = "2022-06-20"
+PV = "2022-07-05"
 PR = "r0"
 
 inherit allarch
@@ -419,16 +419,17 @@ def populate_updates(d):
         Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.0.0'),
         Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.1.0'),
         Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.1.1'),
+        Version('Gardena-8-DEVICE', '0.0.1', '4.0.0', '1.5.3', '1.2.2'),
     ]
     capacitive_moisture_sensor_update_paths = [
-        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.1.1_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
-        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.1.1_fota_v4_sa.lbfrm', ['4.0.0']),
+        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.2.2_fota_v4_a.lbfrm', ['4.0.0'], ['1.5.3']),
+        UpdatePath(capacitive_moisture_sensor_versions[-1], 'capacitive_moisture_sensor-1.2.2_fota_v4_sa.lbfrm', ['4.0.0']),
     ]
     populate_device_updates(d, capacitive_moisture_sensor_versions, capacitive_moisture_sensor_update_paths)
     populate_device_updates(
         d,
         [capacitive_moisture_sensor_versions[-1]],
-        [UpdatePath(capacitive_moisture_sensor_versions[-2], 'capacitive_moisture_sensor-1.1.0_fota_v4_sa.lbfrm', ['4.0.0'])],
+        [UpdatePath(capacitive_moisture_sensor_versions[-2], 'capacitive_moisture_sensor-1.1.1_fota_v4_sa.lbfrm', ['4.0.0'])],
         "version_loop")
 
     mower_cbtl_versions = [
