@@ -3,11 +3,8 @@ LICENSE = "CLOSED"
 
 inherit systemd allarch
 
-FIRMWARE_BOOTLOADER_FILE ?= "production.bootloader.sggw_sgrmt1_platform.bin"
-
 SRC_URI = "\
-    file://gateway.sggw_sgrmt1_platform.bin \
-    file://${FIRMWARE_BOOTLOADER_FILE} \
+    file://zephyr.bin \
     file://rm-flashing.service \
     file://rm-flashing.sh \
     file://rm-flashtool.py \
@@ -23,8 +20,7 @@ RDEPENDS:${PN} = " \
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/${PV}
-    install -m 0755 ${WORKDIR}/gateway.sggw_sgrmt1_platform.bin ${D}${datadir}/gardena/firmware/${PV}/gateway.bin
-    install -m 0755 ${WORKDIR}/${FIRMWARE_BOOTLOADER_FILE} ${D}${datadir}/gardena/firmware/${PV}/bootloader.bin
+    install -m 0644 ${WORKDIR}/zephyr.bin ${D}${datadir}/gardena/firmware/${PV}/gateway.bin
 
     cd ${D}${datadir}/gardena/firmware/
     rm -f current
@@ -46,7 +42,6 @@ do_install () {
 
 FILES:${PN} += "\
     ${datadir}/gardena/firmware/${PV}/gateway.bin \
-    ${datadir}/gardena/firmware/${PV}/bootloader.bin \
     ${datadir}/gardena/firmware/current \
     ${bindir}/rm-flashing \
     ${systemd_unitdir}/system/rm-flashing.service \

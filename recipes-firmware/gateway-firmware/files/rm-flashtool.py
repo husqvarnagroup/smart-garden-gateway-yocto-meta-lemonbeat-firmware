@@ -5,11 +5,8 @@ import subprocess
 import tempfile
 
 FIRMWARE_PATH = "/usr/share/gardena/firmware/current/"
-FIRMWARE_BOOTLOADER_FILE = "bootloader.bin"
-FIRMWARE_BOOTLOADER_ADDRESS = 0x0
 FIRMWARE_STACK_FILE = "gateway.bin"
-FIRMWARE_STACK_ADDRESS = 0x2000
-FIRMWARE_INDIVIDUAL_PRODUCT_DATA_ADDRESS = 0x3fc00
+FIRMWARE_STACK_ADDRESS = 0x0
 FLASH_COMMAND_TEMPLATE = "openocd -f board/gardena_radio.cfg -c 'program %s verify exit %s'"
 
 
@@ -64,23 +61,8 @@ def flash_rm_firmware():
         ppp_stopped = True
     # reset RM
     reset_rm()
-    # flash bootloader
-    do_openocd_program(FIRMWARE_PATH + FIRMWARE_BOOTLOADER_FILE, FIRMWARE_BOOTLOADER_ADDRESS)
-    # flash stack/application
+    # flash firmware
     do_openocd_program(FIRMWARE_PATH + FIRMWARE_STACK_FILE, FIRMWARE_STACK_ADDRESS)
-    # flash individual product data
-    with tempfile.NamedTemporaryFile() as tmp:
-        # SGTIN
-        tmp.write(bytes.fromhex(sgtin))
-        # RM MAC address
-        tmp.write(bytes.fromhex(rmaddr))
-        # public, common & private key
-        tmp.write(b'\x00' * (64 * 3))
-        # default channel map
-        tmp.write(b'\xff' * 4)
-        # flush & program
-        tmp.flush()
-        do_openocd_program(tmp.name, FIRMWARE_INDIVIDUAL_PRODUCT_DATA_ADDRESS)
     # reset RM
     reset_rm()
     # restart pppd if it was stopped
