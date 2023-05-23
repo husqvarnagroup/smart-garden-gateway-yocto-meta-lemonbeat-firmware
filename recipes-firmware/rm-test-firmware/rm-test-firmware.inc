@@ -8,7 +8,7 @@ SRC_URI = "\
     file://rm-test-firmware.service \
 "
 
-RDEPENDS_${PN} = "openocd"
+RDEPENDS:${PN} = "openocd"
 
 INC_PR = "r0"
 
@@ -20,8 +20,8 @@ do_install () {
     install -m 0644 ${WORKDIR}/rm-test-firmware.service ${D}${systemd_unitdir}/system
 }
 
-FILES_${PN} += "\
+FILES:${PN} += "\
     ${datadir}/gardena/firmware/rm-test.bin \
 "
 
-SYSTEMD_SERVICE_${PN} += "rm-test-firmware.service"
+SYSTEMD_SERVICE:${PN} += "rm-test-firmware.service"

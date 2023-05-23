@@ -16,7 +16,7 @@ SRC_URI = "\
 
 INC_PR = "r6"
 
-RDEPENDS_${PN} = " \
+RDEPENDS:${PN} = " \
     python3-io \
     reset-rm \
 "
@@ -44,7 +44,7 @@ do_install () {
     echo ${PV} > ${D}${sysconfdir}/rm-firmware-version.latest
 }
 
-FILES_${PN} += "\
+FILES:${PN} += "\
     ${datadir}/gardena/firmware/${PV}/gateway.bin \
     ${datadir}/gardena/firmware/${PV}/bootloader.bin \
     ${datadir}/gardena/firmware/current \
@@ -54,4 +54,4 @@ FILES_${PN} += "\
     ${base_libdir}/upgrade/keep.d/rm-flashing \
 "
 
-SYSTEMD_SERVICE_${PN} += "rm-flashing.service"
+SYSTEMD_SERVICE:${PN} += "rm-flashing.service"

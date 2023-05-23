@@ -11,7 +11,7 @@ SRC_URI = " \
 
 PR = "r3"
 
-RDEPENDS_${PN} = " \
+RDEPENDS:${PN} = " \
     gateway-firmware \
     openocd \
 "
@@ -25,5 +25,5 @@ do_install () {
     install -m 0755 ${WORKDIR}/cuitest-tool.sh ${D}${bindir}/cuitest-tool
 }
 
-FILES_${PN} += "${datadir}/gardena/firmware/gateway_cui.bin \
+FILES:${PN} += "${datadir}/gardena/firmware/gateway_cui.bin \
                 ${bindir}/cuitest-tool"
