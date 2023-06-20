@@ -1,3 +1,3 @@
-include rm-test-firmware.inc
+require rm-test-firmware.inc
 
-PR = "${INC_PR}.0"
+PR = "${INC_PR}.1"
