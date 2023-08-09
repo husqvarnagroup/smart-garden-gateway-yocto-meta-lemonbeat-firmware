@@ -14,7 +14,7 @@ SRC_URI = "\
     file://keep.d/rm-flashing \
 "
 
-INC_PR = "r6"
+INC_PR = "r7"
 
 RDEPENDS:${PN} = " \
     python3-io \
