@@ -1,12 +1,12 @@
 [Unit]
 Description=Flash RM test firmware
-ConditionPathExists=!/etc/ipr_setup_done
-Requires=manufacturing-statusfiles.service
-After=manufacturing-statusfiles.service
+Requires=environment.service
+After=environment.service
 Before=ipr.service
 
 [Service]
 # If needed, flash the RM test firmware, reset the RM and give the FW time to boot
+ExecCondition=/sbin/fw_printenv -n ipr_setup_done
 ExecStart=openocd -f board/gardena_radio.cfg -c 'program /usr/share/gardena/firmware/rm-test.bin verify exit 0x0'
 ExecStart=/usr/bin/reset-rm
 ExecStart=sleep 2
