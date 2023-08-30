@@ -5,9 +5,11 @@ Before=ipr.service
 [Service]
 # If needed, flash the RM test firmware, reset the RM and give the FW time to boot
 ExecCondition=sh -c '! /sbin/fw_printenv -n ipr_setup_done'
-ExecStart=openocd -f board/gardena_radio.cfg -c 'program /usr/share/gardena/firmware/rm-test.bin verify exit 0x0'
+ExecStart=openocd -f board/gardena_radio.cfg -c 'program /usr/share/gardena/firmware/rm-test.bin2 verify exit 0x0'
 ExecStart=/usr/bin/reset-rm
 ExecStart=sleep 2
+ExecStopPost=/bin/sh -c 'if [ "$$EXIT_STATUS" != 0 ]; then systemctl stop power-led; fi'
+ExecStopPost=/bin/sh -c 'if [ "$$EXIT_STATUS" != 0 ]; then fct-tool --set-leds white; fi'
 Type=oneshot
 RemainAfterExit=true
 
