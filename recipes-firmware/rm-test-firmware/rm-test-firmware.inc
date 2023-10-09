@@ -10,7 +10,7 @@ SRC_URI = "\
 
 RDEPENDS:${PN} = "openocd manufacturing-tools"
 
-INC_PR = "r2"
+INC_PR = "r3"
 
 do_install () {
     install -d ${D}${datadir}/gardena/firmware/

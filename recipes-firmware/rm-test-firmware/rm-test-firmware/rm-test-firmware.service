@@ -10,7 +10,7 @@ ExecCondition=sh -c '! /sbin/fw_printenv -n ipr_setup_done'
 ExecStart=openocd -f board/gardena_radio.cfg -c 'program /usr/share/gardena/firmware/rm-test.bin verify exit 0x0'
 ExecStart=/usr/bin/reset-rm
 ExecStart=sleep 2
-ExecStopPost=/bin/sh -c 'if [ "$$EXIT_STATUS" != 0 ]; then cpms-errorhandler; fi'
+ExecStopPost=/bin/sh -c 'if [ "$$EXIT_STATUS" != 0 ] && [ "$$SERVICE_RESULT" != "exec-condition" ]; then cpms-errorhandler; fi'
 TimeoutStartSec=3m
 Type=oneshot
 RemainAfterExit=true
