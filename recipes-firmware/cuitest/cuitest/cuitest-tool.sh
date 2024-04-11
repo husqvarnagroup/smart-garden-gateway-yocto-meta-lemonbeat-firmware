@@ -1,7 +1,7 @@
 #!/bin/sh
 # Author: 2018 Andrej Gessel <andrej.gessel@husqvarnagroup.com>
 
-# shellcheck disable=SC2039
+# shellcheck shell=dash
 set -eu -o pipefail
 
 FIRMWARE_PATH="/usr/share/gardena/firmware/"
